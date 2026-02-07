@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Le 14 on sort ensemble ?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+  </style>
+  <!-- Charger React et ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Script React avec Babel pour transformer le JSX -->
+  <script type="text/babel">
+    // Ton code React ici
+    const NO_PHRASES = ["J'vais pleurer 💔", "Nannnnnn", "là c'est violent", "mhhhhh🐸", "STOPPP", "Jte paye un tacos XL"];
+
+    function App() {
+      const [noClicks, setNoClicks] = React.useState(0);
+      const [isValentine, setIsValentine] = React.useState(false);
+      const yesButtonSize = (noClicks * 20) + 16;
+
+      const firstImg = "https://media.tenor.com/GJUz8DogSTUAAAAi/cute-cat-cutie.gif";
+      // Remplace par le lien direct de ton image hébergée en ligne
+      const secondImg = "https://media1.tenor.com/m/nsQ57a43PG0AAAAC/funny-memes-woody.gif";
+
+      const handleNo = () => {
+        setNoClicks((prev) => prev + 1);
+      };
+
+      const handleYes = () => {
+        setIsValentine(true);
+      };
+
+      return (
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100vh", fontFamily: "Arial, sans-serif", textAlign: "center" }}>
+          {!isValentine ? (
+            <>
+              <img src={firstImg} alt="Bear with hearts" />
+              <h1>Le 14 on sort ensemble ? 💘</h1>
+              <div>
+                <button
+                  onClick={handleYes}
+                  style={{ fontSize: `${yesButtonSize}px`, margin: "10px", padding: "10px 20px", backgroundColor: "green", color: "white", border: "none", borderRadius: "5px", cursor: "pointer" }}
+                >
+                  Oui
+                </button>
+                <button
+                  onClick={handleNo}
+                  style={{ fontSize: "16px", margin: "10px", padding: "10px 20px", backgroundColor: "red", color: "white", border: "none", borderRadius: "5px", cursor: "pointer" }}
+                >
+                  {noClicks === 0 ? "Non" : NO_PHRASES[Math.min(noClicks - 1, NO_PHRASES.length - 1)]}
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <img src={secondImg} alt="Adriana" />
+              <div style={{ fontSize: "48px", color: "pink", fontWeight: "bold" }}>ouai!!!!! 💖🎉</div>
+            </>
+          )}
+        </div>
+      );
+    }
+
+    // Monte l'application React dans le DOM
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
